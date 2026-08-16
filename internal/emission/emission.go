@@ -1,6 +1,8 @@
 package emission
 
 import (
+	"fmt"
+
 	"carbon-report/internal/parse"
 )
 
@@ -26,7 +28,7 @@ var ExpectedUnit = map[string]string{
 func Emission(rec parse.Record) (float64, error) {
 	factor, ok := Factors[rec.Source]
 	if !ok {
-		return 0, nil
+		return 0, fmt.Errorf("unknown source: %s", rec.Source)
 	}
 	return rec.Amount * factor, nil
 }
